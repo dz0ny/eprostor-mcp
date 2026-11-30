@@ -568,3 +568,7 @@ Struktura: `src/client.ts` (vsa logika: WFS, filtri, razčlenjevanje), `src/crs.
 `src/map.ts` (slika karte: obseg, URL-ji WMS, zlaganje PNG s `pngjs`), `src/arso.ts` (ARSO Atlas okolja:
 sloji, identify, query, preverjanje vode), `src/roads.ts` (ceste: odseki DRSI, stacionaža, PLDP, GJI), `src/junction.ts` (zamaknjeno križišče), `src/public.ts` (javni lastniki in upravljavci), `src/format.ts` (markdown),
 `src/index.ts` (MCP), `src/cli.ts` (CLI), `manifest.json` (MCPB).
+
+## Licenca
+
+Koda: [MIT](LICENSE). Podatki, ki jih orodje pridobiva (GURS, DRSI, ARSO, DRSV), ostajajo pod pogoji posameznih virov.

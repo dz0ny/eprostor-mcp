@@ -4,6 +4,7 @@
   "description": "MCP strežnik in CLI za javni vpogled v kataster nepremičnin GURS (ipi.eprostor.gov.si)",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "bin": {
     "eprostor": "./server/cli.js"
   },
