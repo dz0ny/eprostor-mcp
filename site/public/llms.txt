@@ -4,7 +4,7 @@
 
 ## Overview
 
-Stran ponuja prenos paketa `eprostor.mcpb` (različica 0.1.0, MCPB, podpisan s samopodpisanim certifikatom) za Claude Desktop in navodila za Claude Code ter CLI. Prikazuje primere iz vse Slovenije z dejanskimi izpisi orodij in slikami karte: lastnik parcele na Blejskem otoku, promet na Ruski cesti čez Vršič, vodovarstveno območje Ljubljansko polje, varstvena območja Cerkniškega jezera, javni lastniki v Piranu in ortofoto Stožic 1997–2000 proti 2022–2024. Orodje je pod licenco MIT; izvorna koda ni javna.
+Stran ponuja prenos paketa `eprostor.mcpb` (različica 0.1.0, MCPB, podpisan s samopodpisanim certifikatom) za Claude Desktop in navodila za Claude Code ter CLI. Prikazuje primere iz vse Slovenije z dejanskimi izpisi orodij in slikami karte: lastnik parcele na Blejskem otoku, promet na Ruski cesti čez Vršič, vodovarstveno območje Ljubljansko polje, varstvena območja Cerkniškega jezera, javni lastniki v Piranu in ortofoto Stožic 1997–2000 proti 2022–2024. Orodje je pod licenco MIT; izvorna koda: https://github.com/dz0ny/eprostor-mcp.
 
 Področja orodij:
 - Kataster GURS (9): katastrske občine, parcele, raba, lastniki (fizične osebe maskira GURS), upravljavci, naslovi, parcela na točki, WFS.
