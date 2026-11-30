@@ -1,0 +1,84 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import CodeOutput from "@/components/CodeOutput.astro";
+import CopyBlock from "@/components/CopyBlock.astro";
+import { Download } from "lucide-react";
+
+// Living style guide. It is not in the navigation and it is not indexed.
+const swatches = [
+	{ name: "paper", role: "dominantna podlaga (60 %)", cls: "bg-paper", hex: "#faf5eb", oklch: "0.972 0.014 85" },
+	{ name: "paper-2", role: "površina, plošče, koda", cls: "bg-paper-2", hex: "#f3ede1", oklch: "0.948 0.018 85" },
+	{ name: "paper-3", role: "dvignjena površina", cls: "bg-paper-3", hex: "#ebe4d4", oklch: "0.92 0.022 85" },
+	{ name: "hairline", role: "robovi, črte", cls: "bg-hairline", hex: "#c8ceb8", oklch: "0.84 0.03 120" },
+	{ name: "cadastre", role: "sekundarna: oznake (30 %)", cls: "bg-cadastre", hex: "#2b663e", oklch: "0.46 0.09 152" },
+	{ name: "cadastre-dim", role: "samo dekorativno (mreža)", cls: "bg-cadastre-dim", hex: "#60946e", oklch: "0.62 0.08 152" },
+	{ name: "vermilion", role: "poudarek: CTA (10 %)", cls: "bg-vermilion", hex: "#c02d00", oklch: "0.53 0.19 36" },
+	{ name: "ink", role: "besedilo", cls: "bg-ink", hex: "#082c30", oklch: "0.27 0.04 205" },
+	{ name: "ink-muted", role: "sekundarno besedilo", cls: "bg-ink-muted", hex: "#385659", oklch: "0.43 0.035 205" },
+	{ name: "ink-faint", role: "drobne oznake", cls: "bg-ink-faint", hex: "#4f686b", oklch: "0.5 0.03 205" },
+];
+---
+
+<Layout title="Slogovni vodnik" noindex={true}>
+  <section class="border-b border-hairline bg-cadastre-grid">
+    <div class="container py-16">
+      <p class="label-mono">/branding/ · »Katastrska pola« · VARIANCE 6 · MOTION 4 · DENSITY 5</p>
+      <h1 class="mt-4 font-display text-5xl font-extrabold tracking-[-0.03em] text-ink md:text-7xl">Slogovni vodnik</h1>
+      <p class="mt-4 max-w-2xl text-lg text-ink-muted">Žetoni iz <code class="font-mono text-ink">src/index.css</code>. Podrobnosti in kontrasti so v <code class="font-mono text-ink">site-specification.md</code>.</p>
+    </div>
+  </section>
+
+  <section class="container py-14">
+    <h2 class="font-display text-3xl font-bold text-ink">Paleta</h2>
+    <ul class="mt-8 grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
+      {swatches.map((s) => (
+        <li class="bg-paper p-4">
+          <div class:list={["h-20 border border-hairline", s.cls]}></div>
+          <p class="mt-3 font-mono text-sm text-ink">{s.name}</p>
+          <p class="text-xs text-ink-muted">{s.role}</p>
+          <p class="mt-1 font-mono text-[0.68rem] text-ink-faint">{s.hex} · oklch({s.oklch})</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container border-t border-hairline py-14">
+    <h2 class="font-display text-3xl font-bold text-ink">Tipografija</h2>
+    <div class="mt-8 grid gap-10 lg:grid-cols-2">
+      <div class="space-y-4">
+        <p class="label-mono">Bricolage Grotesque 800 / 600</p>
+        <p class="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] text-ink">Čšž Kataster</p>
+        <p class="font-display text-4xl font-extrabold tracking-[-0.02em] text-ink">H2 Vodovarstvena območja</p>
+        <p class="font-display text-2xl font-bold tracking-tight text-ink">H3 Zamaknjeno križišče pri km 9,53</p>
+      </div>
+      <div class="space-y-4">
+        <p class="label-mono">Instrument Sans 400 / 500 · JetBrains Mono 400</p>
+        <p class="text-lg text-ink">Telo: parcela 290/9 je v celoti v III. varstvenem režimu »VBP-3/97«. Šumniki: č š ž Č Š Ž.</p>
+        <p class="text-ink-muted">Sekundarno besedilo za opise, napise in opombe pod slikami.</p>
+        <p class="font-mono text-sm text-cadastre">eprostor_junction_offset · EPSG:3794 · km 9,532</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container border-t border-hairline py-14">
+    <h2 class="font-display text-3xl font-bold text-ink">Gumbi, oznake, bloki</h2>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <a href="/eprostor.mcpb" class="inline-flex h-12 items-center gap-2.5 rounded-sm bg-vermilion px-6 font-display font-semibold text-white transition duration-150 hover:bg-vermilion-deep"><Download className="size-5" aria-hidden="true" />Primarni CTA</a>
+      <a href="#" class="inline-flex h-12 items-center rounded-sm border border-hairline px-5 text-sm font-medium text-ink hover:border-cadastre hover:text-cadastre">Sekundarni</a>
+      <span class="rounded-sm border border-cadastre/40 bg-paper-2 px-2 py-1 font-mono text-xs text-cadastre">eprostor_vvo</span>
+    </div>
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <CopyBlock code={'claude mcp add eprostor -- node ~/eprostor-mcp/server/index.js'} />
+      <CodeOutput label="primer" text={'## Naslov izpisa\n\n- **Ključ:** vrednost\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n_Vir: opomba_'} maxH="max-h-60" />
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden border-t border-hairline bg-cadastre-grid">
+    <div class="pointer-events-none absolute inset-0 bg-parcel-lines opacity-60" aria-hidden="true"></div>
+    <div class="container relative py-16">
+      <p class="label-mono">Vzorec heroja: asimetrični split 5/7 + orkestriran vstop</p>
+      <p class="entrance entrance-1 mt-4 max-w-3xl font-display text-5xl font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">Kataster, ceste in vode Slovenije <span class="text-vermilion">v&nbsp;Claudu.</span></p>
+      <p class="entrance entrance-2 mt-4 max-w-xl text-ink-muted">Koordinatne oznake, kotni markerji in cinober kot edini poudarek; rumena ostane v kartah.</p>
+    </div>
+  </section>
+</Layout>

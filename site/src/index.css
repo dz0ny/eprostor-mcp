@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Smer »Katastrska pola« (svetla različica, 9. 10. 2026) — topel papir geodetske pole,
+  temno modrozeleno črnilo, tanka katastrska zelena mreža kot tekstura in en sam poudarek:
+  geodetsko cinober (vermilion) za CTA. Rumena ostane le v kartah.
+  Barve so OKLCH; kontrasti so preverjeni v site-specification.md.
+*/
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 80rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= --theme(--breakpoint-lg)) {
+    padding-inline: 2rem;
+  }
+}
+
+@theme {
+  /* Pisave (Astro Fonts API, gl. astro.config.mjs) */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  /* shadcn vloge */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* Blagovne barve (svetla pola) */
+  --color-paper: oklch(0.972 0.014 85);         /* #faf5eb dominantna podlaga: topel papir */
+  --color-paper-2: oklch(0.948 0.018 85);       /* #f3ede1 površina, plošče */
+  --color-paper-3: oklch(0.92 0.022 85);        /* #ebe4d4 dvignjena površina */
+  --color-hairline: oklch(0.84 0.03 120);       /* #c8ceb8 tanke črte, robovi */
+  --color-ink: oklch(0.27 0.04 205);            /* #082c30 besedilo: modrozeleno črnilo */
+  --color-ink-muted: oklch(0.43 0.035 205);     /* #385659 sekundarno besedilo */
+  --color-ink-faint: oklch(0.5 0.03 205);       /* #4f686b drobne oznake (≥4.5:1 na vseh papirjih) */
+  --color-vermilion: oklch(0.53 0.19 36);       /* #c02d00 poudarek: CTA, aktivno, markerji */
+  --color-vermilion-deep: oklch(0.47 0.18 36);  /* #a81c00 hover */
+  --color-cadastre: oklch(0.46 0.09 152);       /* #2b663e katastrska zelena: oznake, imena orodij */
+  --color-cadastre-dim: oklch(0.62 0.08 152);   /* #60946e SAMO dekorativno (mreža) */
+
+  /* Gostota (DENSITY 5) */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-sm: calc(var(--radius) - 2px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: oklch(0.972 0.014 85);
+    --foreground: oklch(0.27 0.04 205);
+    --card: oklch(0.948 0.018 85);
+    --card-foreground: oklch(0.27 0.04 205);
+    --popover: oklch(0.972 0.014 85);
+    --popover-foreground: oklch(0.27 0.04 205);
+    --primary: oklch(0.53 0.19 36);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.948 0.018 85);
+    --secondary-foreground: oklch(0.27 0.04 205);
+    --muted: oklch(0.948 0.018 85);
+    --muted-foreground: oklch(0.43 0.035 205);
+    --accent: oklch(0.92 0.022 85);
+    --accent-foreground: oklch(0.27 0.04 205);
+    --destructive: oklch(0.53 0.2 25);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.84 0.03 120);
+    --input: oklch(0.84 0.03 120);
+    --ring: oklch(0.53 0.19 36);
+    --radius: 0.25rem;
+    color-scheme: light;
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: oklch(0.53 0.19 36 / 0.9);
+    color: oklch(1 0 0);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Katastrska mreža: tanke linije kot tekstura, samo CSS. */
+@utility bg-cadastre-grid {
+  background-image:
+    linear-gradient(to right, oklch(0.55 0.08 152 / 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.55 0.08 152 / 0.2) 1px, transparent 1px),
+    linear-gradient(to right, oklch(0.55 0.08 152 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.55 0.08 152 / 0.08) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-position: -1px -1px;
+}
+
+/* Poševne »parcelne« črte, kot katastrske meje v ortofotu. */
+@utility bg-parcel-lines {
+  background-image: repeating-linear-gradient(
+    -58deg,
+    transparent 0 46px,
+    oklch(0.55 0.08 152 / 0.1) 46px 47px
+  );
+}
+
+/* Ozka oznaka v slogu legende karte. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--color-cadastre);
+}
+
+/* Orkestriran vstop (MOTION 4) + nežen prikaz ob drsenju. */
+@media (prefers-reduced-motion: no-preference) {
+  .entrance {
+    animation: var(--animate-rise);
+  }
+  .entrance-1 { animation-delay: 60ms; }
+  .entrance-2 { animation-delay: 160ms; }
+  .entrance-3 { animation-delay: 260ms; }
+  .entrance-4 { animation-delay: 380ms; }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+}

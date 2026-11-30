@@ -1,0 +1,27 @@
+---
+import { Check, Copy } from "lucide-react";
+
+interface Props {
+	code: string;
+	class?: string;
+}
+const { code, class: className = "" } = Astro.props;
+---
+
+<div class:list={["min-w-0 border border-hairline bg-paper-2", className]} data-copy-block>
+  <div class="flex items-center justify-between border-b border-hairline py-1 pl-4 pr-1">
+    <span class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-faint">terminal</span>
+    <button
+      type="button"
+      data-copy-button
+      class="inline-flex h-7 items-center gap-1.5 rounded-sm px-2 font-mono text-[0.68rem] text-ink-muted transition-colors duration-150 hover:text-vermilion"
+      aria-label="Kopiraj ukaze"
+    >
+      <Copy className="size-3.5" data-icon="copy" aria-hidden="true" />
+      <Check className="hidden size-3.5 text-vermilion" data-icon="done" aria-hidden="true" />
+      kopiraj
+    </button>
+  </div>
+  <pre class="whitespace-pre-wrap px-4 py-3 font-mono text-[0.72rem] leading-relaxed text-ink [overflow-wrap:anywhere]"><code data-copy-source>{code}</code></pre>
+  <span class="sr-only" aria-live="polite" data-copy-status></span>
+</div>

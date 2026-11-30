@@ -1,0 +1,31 @@
+{
+  "name": "eprostor-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP strežnik in CLI za javni vpogled v kataster nepremičnin GURS (ipi.eprostor.gov.si)",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "eprostor": "./server/cli.js"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --target=node --outfile=server/index.js && bun build src/cli.ts --target=node --outfile=server/cli.js && cp node_modules/laz-perf/lib/node/laz-perf.wasm server/laz-perf.wasm",
+    "test": "bun test",
+    "test:live": "EPROSTOR_LIVE=1 bun test",
+    "typecheck": "tsc --noEmit",
+    "pack": "bun run build && npx @anthropic-ai/mcpb validate manifest.json && npx @anthropic-ai/mcpb pack . eprostor.mcpb",
+    "cli": "bun src/cli.ts",
+    "inspect": "bun run build && npx @modelcontextprotocol/inspector node server/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "laz-perf": "0.0.7",
+    "pngjs": "^7.0.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24",
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^5.9"
+  }
+}

@@ -1,0 +1,74 @@
+---
+import { Download } from "lucide-react";
+import CopyBlock from "@/components/CopyBlock.astro";
+import { BUNDLE_PATH, BUNDLE_VERSION } from "@/lib/site";
+import { bundleSizeLabel } from "@/lib/bundle";
+
+const size = bundleSizeLabel();
+
+const codeFromBundle = `unzip eprostor.mcpb -d ~/eprostor-mcp
+claude mcp add eprostor -- node ~/eprostor-mcp/server/index.js
+claude mcp list`;
+
+const codeCli = `alias eprostor="node ~/eprostor-mcp/server/cli.js"
+eprostor naslov Bled 1 --ulica Otok
+eprostor lastniki 2191 1149
+eprostor promet 206 1043
+eprostor vvo --tocka 461682 104083
+eprostor javni-karta 2630 --bbox 387500,43850,388800,44650 --out piran.png`;
+---
+
+<section id="namestitev" class="border-b border-hairline bg-paper-2 py-section-sm md:py-section">
+  <div class="container">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <h2 class="font-display text-4xl font-extrabold tracking-[-0.02em] text-ink md:text-5xl lg:col-span-7">
+        Namestitev v treh minutah.
+      </h2>
+      <p class="text-ink-muted lg:col-span-5">
+        Paket vsebuje en sam <code class="font-mono text-ink">server/index.js</code> brez odvisnosti. Potrebuje
+        Node.js 18 ali novejši; Claude Desktop ga priloži sam.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-px border border-hairline bg-hairline lg:grid-cols-3">
+      <li data-reveal class="flex flex-col bg-paper p-6 md:p-8">
+        <p class="font-mono text-xs text-vermilion">A · Claude Desktop</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-ink">Dvoklik na paket</h3>
+        <ol class="mt-5 list-decimal space-y-3 pl-5 text-ink-muted marker:font-mono marker:text-ink-faint">
+          <li>Prenesite <code class="font-mono text-ink">eprostor.mcpb</code>.</li>
+          <li>Dvokliknite datoteko <strong class="font-medium text-ink">ali</strong> v Claude Desktop odprite <span class="text-ink">Settings → Extensions → Install</span> in jo izberite.</li>
+          <li>Potrdite namestitev. Orodja se pojavijo kot <code class="font-mono text-ink">eprostor_*</code>.</li>
+        </ol>
+        <p class="mt-5 text-sm text-ink-faint">
+          Paket je podpisan s samopodpisanim certifikatom, zato Claude Desktop lahko pokaže opozorilo o neznanem izdajatelju.
+        </p>
+        <a
+          href={BUNDLE_PATH}
+          download="eprostor.mcpb"
+          class="mt-auto inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-vermilion px-5 font-display text-sm font-semibold text-white transition duration-150 hover:bg-vermilion-deep active:scale-[0.98]"
+        >
+          <Download className="size-4" aria-hidden="true" />
+          eprostor.mcpb · v{BUNDLE_VERSION}{size && <> · {size}</>}
+        </a>
+      </li>
+
+      <li data-reveal class="flex min-w-0 flex-col bg-paper p-6 md:p-8">
+        <p class="font-mono text-xs text-vermilion">B · Claude Code</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-ink">Strežnik stdio</h3>
+        <p class="mt-5 text-ink-muted">Preneseni paket je zip; razpakirajte ga in dodajte strežnik:</p>
+        <CopyBlock class="mt-3" code={codeFromBundle} />
+      </li>
+
+      <li data-reveal class="flex min-w-0 flex-col bg-paper p-6 md:p-8">
+        <p class="font-mono text-xs text-vermilion">C · Ukazna vrstica</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-ink">Brez Clauda</h3>
+        <p class="mt-5 text-ink-muted">
+          Ista orodja kot ukazi iz razpakiranega paketa (<code class="font-mono text-ink">server/cli.js</code>). Izpis je markdown, z
+          <code class="font-mono text-ink">--json</code> pa JSON.
+        </p>
+        <CopyBlock class="mt-3" code={codeCli} />
+        <p class="mt-5 text-sm text-ink-faint">Seznam ukazov: <code class="font-mono">eprostor --help</code>.</p>
+      </li>
+    </ol>
+  </div>
+</section>

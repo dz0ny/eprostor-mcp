@@ -1,0 +1,81 @@
+---
+const sources = [
+	{
+		org: "GURS",
+		what: "Kataster nepremičnin (WFS), javni servis lastnikov, WMS ortofoto DOF5, DTK50, kataster, zbirni kataster GJI",
+		hosts: "ipi.eprostor.gov.si · storitve.eprostor.gov.si",
+	},
+	{
+		org: "DRSI",
+		what: "Odseki državnih cest s stacionažo in štetje prometa PLDP 2008–2023 (sloji v ARSO Atlasu okolja)",
+		hosts: "gis.arso.gov.si",
+	},
+	{
+		org: "ARSO",
+		what: "Atlas okolja (vode, narava, nevarnosti) in vsi drugi servisi ArcGIS REST: ortofoti po letih, lidar, DMR",
+		hosts: "gis.arso.gov.si/arcgis/rest/services",
+	},
+	{
+		org: "DRSV",
+		what: "Vodovarstvena območja po predpisih Vlade RS in občinskih odlokih (GeoHub, Varstvo_voda)",
+		hosts: "geohub.gov.si",
+	},
+];
+
+const limits = [
+	{
+		t: "Podatki so informativni.",
+		d: "Uradni izpisi so iz e-Prostor (GURS) oz. zemljiške knjige. Uradno stacionažo potrdi DRSI.",
+	},
+	{
+		t: "Fizične osebe so maskirane.",
+		d: "Med lastniki jih maskira že strežnik GURS; orodje tega ne obide. Zbirniki javnih lastnikov berejo le pravne osebe in upravljavce.",
+	},
+	{
+		t: "Zemljiške knjige in vodnega katastra ni.",
+		d: "eZK zahteva prijavo in nima javnega API-ja; orodje vrne le kontrolni seznam. Status vodnega zemljišča po ZV-1 vodi DRSV.",
+	},
+	{
+		t: "VVO: pravni akt preverite v uradnih virih.",
+		d: "Uredba ali odlok ni v atributih. Če vir ne odgovori, orodje to jasno zapiše in cone ne izmisli.",
+	},
+	{
+		t: "Zamik križišča je ocena iz osi.",
+		d: "Osi GJI so generalizirane. Dejanski zamik med robovi priključkov izmeri projektant oz. geodet.",
+	},
+	{
+		t: "Vljuden do javnih strežnikov.",
+		d: "Med klici je privzeto 200 ms razmika, User-Agent nosi ime orodja. Ni namenjen množičnemu prenosu; živi testi tečejo le izjemoma.",
+	},
+];
+---
+
+<section id="viri" class="py-section-sm md:py-section">
+  <div class="container grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <h2 class="font-display text-4xl font-extrabold tracking-[-0.02em] text-ink md:text-5xl">Viri podatkov in omejitve.</h2>
+      <p class="mt-5 text-ink-muted">
+        Vsi viri so javni in brez prijave. Koordinate so v EPSG:3794 (D96/TM); WGS84 orodje pretvori samo.
+      </p>
+      <dl class="mt-10 divide-y divide-hairline border-y border-hairline">
+        {sources.map((s) => (
+          <div data-reveal class="grid grid-cols-[4.5rem_1fr] gap-4 py-5">
+            <dt class="font-display text-lg font-bold text-vermilion">{s.org}</dt>
+            <dd>
+              <p class="text-sm text-ink">{s.what}</p>
+              <p class="mt-1.5 break-all font-mono text-[0.7rem] text-cadastre">{s.hosts}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <ul class="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7 lg:pt-2">
+      {limits.map((l) => (
+        <li data-reveal class="border-t border-hairline pt-4">
+          <p class="font-medium text-ink">{l.t}</p>
+          <p class="mt-2 text-sm text-ink-muted">{l.d}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+import { Picture } from "astro:assets";
+import { ArrowRight, Download } from "lucide-react";
+import heroImg from "@/assets/primeri/ljubljana-presernov-trg.png";
+import { BUNDLE_PATH, BUNDLE_VERSION, TOOL_COUNT } from "@/lib/site";
+import { bundleSizeLabel } from "@/lib/bundle";
+
+const size = bundleSizeLabel();
+---
+
+<section class="relative overflow-hidden border-b border-hairline bg-cadastre-grid">
+  <div class="pointer-events-none absolute inset-0 bg-parcel-lines opacity-60" aria-hidden="true"></div>
+  <div class="container relative grid items-center gap-10 py-14 md:py-16 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-12 lg:gap-12 lg:py-12">
+    <div class="lg:col-span-5">
+      <h1 class="entrance entrance-1 font-display text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4.1rem]">
+        Kataster, ceste in vode Slovenije <span class="text-vermilion">v&nbsp;Claudu.</span>
+      </h1>
+      <p class="entrance entrance-2 mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+        eprostor je MCP strežnik s {TOOL_COUNT} orodji nad javnimi podatki GURS, DRSI, ARSO in DRSV.
+        Vprašaš po slovensko, dobiš parcele, upravljavce, km ceste, promet, vodovarstvena območja
+        in karto, v katero so zapisani vsi viri.
+      </p>
+      <div class="entrance entrance-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href={BUNDLE_PATH}
+          download="eprostor.mcpb"
+          class="group inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-sm bg-vermilion px-6 font-display text-base font-semibold text-white transition duration-150 hover:-translate-y-0.5 hover:bg-vermilion-deep active:scale-[0.98]"
+        >
+          <Download className="size-5" aria-hidden="true" />
+          Namesti v Claude Desktop
+        </a>
+        <a
+          href="#namestitev"
+          class="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-hairline px-5 text-sm font-medium text-ink transition-colors duration-150 hover:border-cadastre hover:text-cadastre"
+        >
+          Claude Code in CLI
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+      <p class="entrance entrance-4 mt-5 font-mono text-xs text-ink-faint">
+        v{BUNDLE_VERSION}{size && <> · {size}</>} · podpisan (self-signed) · Node ≥ 18 · macOS, Windows, Linux · MIT
+      </p>
+    </div>
+
+    <figure class="entrance entrance-3 relative lg:col-span-7">
+      <div class="relative border border-hairline bg-paper-2 p-1.5 sm:p-2">
+        <span class="absolute -left-px -top-px size-4 border-l-2 border-t-2 border-vermilion" aria-hidden="true"></span>
+        <span class="absolute -right-px -top-px size-4 border-r-2 border-t-2 border-vermilion" aria-hidden="true"></span>
+        <span class="absolute -bottom-px -left-px size-4 border-b-2 border-l-2 border-vermilion" aria-hidden="true"></span>
+        <span class="absolute -bottom-px -right-px size-4 border-b-2 border-r-2 border-vermilion" aria-hidden="true"></span>
+        <Picture
+          src={heroImg}
+          formats={["webp"]}
+          fallbackFormat="webp"
+          width={760}
+          widths={[760, 1520]}
+          sizes="(min-width: 1280px) 720px, (min-width: 1024px) 56vw, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          alt="Ortofoto središča Ljubljane s katastrskimi mejami, številkami parcel in obrisi stavb: Prešernov trg, Tromostovje in Ljubljanica."
+          class="block h-auto w-full"
+        />
+      </div>
+      <div class="mt-2 flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-[0.7rem] text-ink-faint">
+        <span>E 461 380 · N 101 730</span>
+        <span class="text-cadastre">EPSG:3794 · D96/TM</span>
+        <span>E 462 180 · N 101 230</span>
+      </div>
+      <figcaption class="mt-3 border-l-2 border-vermilion pl-3 text-sm text-ink-muted">
+        Ljubljana, Prešernov trg in Tromostovje. Narisal <code class="font-mono text-ink">eprostor_map</code>:
+        ortofoto DOF5, meje in številke parcel ter obrisi stavb iz katastra GURS.
+      </figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+Title          : Blejski otok, parcela 1149, k. o. 2191 Želeče
+Description    : Ortofoto DOF5 s katastrskimi mejami; poudarjena parcela 1149 (Otok 1, Bled).
+Software       : eprostor-mcp 0.1.0 (tools/eprostor-mcp)
+Creation Time  : 2026-10-09T09:41:37+02:00
+Copyright      : Podatki: GURS (CC BY 4.0), DRSI/ARSO; informativni prikaz
+Source         : DOF5 (ortofoto, GURS) | GURS (Geodetska uprava RS) | https://storitve.eprostor.gov.si/ows-pub-wms/wms | sloj: SI.GURS.ZPDZ:DOF5 | slog: privzeti | https://storitve.eprostor.gov.si/ows-pub-wms/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=SI.GURS.ZPDZ%3ADOF5&STYLES=&SRS=EPSG%3A3794&BBOX=429842.02%2C136062.03%2C430110.77%2C136335.46&WIDTH=1800&HEIGHT=1831&FORMAT=image%2Fpng&TRANSPARENT=false
+                 … (+2)
+Comment        : klic: eprostor slika 2191 1149 --padding 130 --width 1800 --naslov 'Blejski otok, parcela 1149, k. o. 2191 Želeče' --opis 'Ortofoto DOF5 s katastrskimi mejami; poudarjena parcela 1149 (Otok 1, Bled).' --out site/src/assets/primeri/bled-otok-kataster.png
+                 bbox EPSG:3794: 429842.02, 136062.03, 430110.77, 136335.46
+                 slika: 1800×1831 px, 0.15 m/px
+                 poudarjene parcele (EID): 100100000300329007
+                 sloji rabe: brez
+                 ARSO sloji: brez; ceste GJI: ne
+                 anotacije: brez

@@ -1,0 +1,64 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Capabilities from "@/components/sections/Capabilities.astro";
+import Showcase from "@/components/sections/Showcase.astro";
+import Install from "@/components/sections/Install.astro";
+import Sources from "@/components/sections/Sources.astro";
+import { identitySchema, softwareSchema } from "@/lib/schema";
+---
+
+<Layout schema={[...identitySchema(Astro.site), softwareSchema(Astro.site)]}>
+  <Hero />
+  <Capabilities />
+  <Showcase />
+  <Install />
+  <Sources />
+</Layout>
+
+<script>
+  // Scroll reveal: add class "in" when a block enters the view.
+  const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+
+  // Copy buttons: copy the command text to the clipboard.
+  document.querySelectorAll<HTMLElement>("[data-copy-block]").forEach((block) => {
+    const button = block.querySelector<HTMLButtonElement>("[data-copy-button]");
+    const source = block.querySelector<HTMLElement>("[data-copy-source]");
+    const status = block.querySelector<HTMLElement>("[data-copy-status]");
+    const iconCopy = block.querySelector<SVGElement>('[data-icon="copy"]');
+    const iconDone = block.querySelector<SVGElement>('[data-icon="done"]');
+    if (!button || !source) return;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent ?? "");
+        iconCopy?.classList.add("hidden");
+        iconDone?.classList.remove("hidden");
+        if (status) status.textContent = "Kopirano.";
+        window.setTimeout(() => {
+          iconCopy?.classList.remove("hidden");
+          iconDone?.classList.add("hidden");
+          if (status) status.textContent = "";
+        }, 1600);
+      } catch {
+        if (status) status.textContent = "Kopiranje ni uspelo. Označite besedilo ročno.";
+      }
+    });
+  });
+</script>

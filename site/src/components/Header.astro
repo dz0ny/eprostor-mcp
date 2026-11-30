@@ -1,0 +1,38 @@
+---
+import { Download } from "lucide-react";
+import Logo from "@/components/Logo.astro";
+import { BUNDLE_PATH } from "@/lib/site";
+
+const nav = [
+	{ href: "/#kaj-zna", label: "Kaj zna" },
+	{ href: "/#primeri", label: "Primeri" },
+	{ href: "/#namestitev", label: "Namestitev" },
+	{ href: "/#viri", label: "Viri" },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-hairline bg-paper/85 backdrop-blur-md">
+  <div class="container flex h-16 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-2.5 font-mono text-sm font-medium tracking-tight text-ink">
+      <Logo class="size-7" />
+      <span>eprostor<span class="text-ink-faint">.mcpb</span></span>
+    </a>
+    <nav aria-label="Glavna navigacija" class="hidden md:block">
+      <ul class="flex items-center gap-7 font-mono text-xs uppercase tracking-[0.08em]">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class="text-ink-muted transition-colors duration-150 hover:text-vermilion">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a
+      href={BUNDLE_PATH}
+      download="eprostor.mcpb"
+      class="inline-flex h-9 items-center gap-2 rounded-sm border border-vermilion/60 px-3 font-mono text-xs font-medium text-vermilion transition-colors duration-150 hover:bg-vermilion hover:text-white"
+    >
+      <Download className="size-3.5" aria-hidden="true" />
+      Namesti
+    </a>
+  </div>
+</header>

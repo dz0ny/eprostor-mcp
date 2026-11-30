@@ -1,0 +1,179 @@
+{
+  "manifest_version": "0.3",
+  "name": "eprostor",
+  "display_name": "e-Prostor (GURS kataster)",
+  "version": "0.1.0",
+  "description": "Javni vpogled v kataster nepremičnin GURS: parcele, raba, lastniki, upravljavci, naslovi, WFS, slika karte, ARSO Atlas okolja, preverjanje vode, ceste in stacionaža (DRSI, GJI), zamaknjeno križišče, prečni profil ceste iz LiDAR, javni lastniki in upravljavci po KO.",
+  "long_description": "MCP strežnik za javni vpogled v kataster nepremičnin Geodetske uprave RS (ipi.eprostor.gov.si). Omogoča iskanje katastrskih občin, podatke o parcelah (površina, upravni status, boniteta, občina, geometrija), dejansko in namensko rabo, posebne režime, lastnike (javni del; fizične osebe maskira GURS), upravljavce, iskanje naslovov, parcelo na točki (D96/TM ali WGS84) surove WFS poizvedbe sestavljeno PNG sliko karte (ortofoto, kataster, raba, ARSO Atlas okolja), poizvedbe po slojih ARSO Atlas okolja (identify/query: vodna telesa, vodotoki, Natura 2000, zavarovana in nevarna območja) ter delovni postopek za preverjanje vodnega statusa parcele (kataster + ARSO + kontrolni seznam ZK/DRSV + predlog besedila dopisa). Ceste in stacionaža: vse javne ceste iz zbirnega katastra GJI (GURS), odseki državnih cest DRSI s stacionažo (km), točka pri stacionaži in štetje prometa PLDP po letih. Vsa orodja so samo za branje; brez avtentikacije. Podatki so informativni – uradni izpisi so iz e-Prostor oz. zemljiške knjige. Zamaknjeno križišče: zamik stranskih cest vzdolž glavne osi iz osi GJI s sliko (osi, presečišča, kotirna črta). Vsaka slika ima metapodatke v PNG (vir, klic, izračuni). Javni lastniki in upravljavci: parcele v lasti pravnih oseb in z upravljavci po katastrski občini, razvrščene kot v aplikaciji Gozdar (država, občina, javno dobro, družbena lastnina, druge pravne osebe), z zbirniki površin in karto po razredih; fizične osebe niso nikoli prikazane.",
+  "author": {
+    "name": "Jan",
+    "url": "https://github.com/dz0ny/eprostor-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dz0ny/eprostor-mcp"
+  },
+  "homepage": "https://github.com/dz0ny/eprostor-mcp",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "eprostor_find_ko",
+      "description": "Išči katastrsko občino po delu imena ali KO_ID."
+    },
+    {
+      "name": "eprostor_parcel",
+      "description": "Podatki o parceli po EID ali KO + številki parcele (površina, status, boniteta, občina, centroid, geometrija)."
+    },
+    {
+      "name": "eprostor_parcel_land_use",
+      "description": "Dejanska in namenska raba, posebni režimi, gozdnogospodarsko območje in bonitete parcele."
+    },
+    {
+      "name": "eprostor_parcel_owners",
+      "description": "Lastniki parcele iz javnega servisa GURS (fizične osebe so lahko maskirane)."
+    },
+    {
+      "name": "eprostor_parcel_managers",
+      "description": "Upravljavci parcele (npr. DRSI, DRSV, občina)."
+    },
+    {
+      "name": "eprostor_parcel_at_point",
+      "description": "Parcela, ki vsebuje točko (E,N v D96/TM ali lat,lon v WGS84 – samodejno)."
+    },
+    {
+      "name": "eprostor_address",
+      "description": "Išči naslov (naselje + hišna številka [+ ulica]) s stavbo, parcelami in koordinatami."
+    },
+    {
+      "name": "eprostor_list_parcels",
+      "description": "Seznam parcel v katastrski občini s stranjenjem."
+    },
+    {
+      "name": "eprostor_wfs_query",
+      "description": "Surova WFS GetFeature poizvedba (typeName, CQL filter, propertyName, count, srsName)."
+    },
+    {
+      "name": "eprostor_map",
+      "description": "PNG slika karte: ortofoto DOF5/DTK50, katastrske meje s številkami parcel in stavbami, po želji raba, sloji ARSO Atlas okolja, poljubni servisi ARSO (DOF po letih, lidar, DMR, VVO) in anotacije; metapodatki v PNG (iTXt)."
+    },
+    {
+      "name": "eprostor_arso_layers",
+      "description": "Seznam slojev ARSO Atlas okolja (ID, ime, skupina, opis), filtriran po skupini ali iskanju."
+    },
+    {
+      "name": "eprostor_arso_identify",
+      "description": "Kateri sloji ARSO Atlas okolja vsebujejo parcelo (poligon) ali točko: vode, narava, nevarnosti, okolje, tla, infrastruktura."
+    },
+    {
+      "name": "eprostor_arso_query",
+      "description": "Poizvedba na enem sloju ARSO Atlas okolja (SQL where, točka + polmer, izbrana polja)."
+    },
+    {
+      "name": "eprostor_water_check",
+      "description": "Preverjanje vodnega statusa parcele: kataster + ARSO vode/narava + vodotoki in izviri v polmeru + kaj javni podatki ne povedo + predlog besedila dopisa."
+    },
+    {
+      "name": "eprostor_roads_near",
+      "description": "Vse javne ceste (državne, lokalne, javne poti, gozdne) v polmeru okoli parcele ali točke iz zbirnega katastra GJI (kategorija, številka, ime, upravljavec)."
+    },
+    {
+      "name": "eprostor_road_station",
+      "description": "Najbližja državna cesta in stacionaža (km od začetka odseka) za parcelo ali točko – za dopise DRSI."
+    },
+    {
+      "name": "eprostor_road_point",
+      "description": "Točka (D96/TM, WGS84) na državni cesti pri dani stacionaži (km ali m) odseka."
+    },
+    {
+      "name": "eprostor_road_sections",
+      "description": "Odseki in pododseki državne ceste s stacionažo (DOLZ_ODS, STAC_ZAC, STAC_KON)."
+    },
+    {
+      "name": "eprostor_road_traffic",
+      "description": "Štetje prometa PLDP po letih (2008–2023) za odsek državne ceste s strukturo vozil in trendom."
+    },
+    {
+      "name": "eprostor_junction_offset",
+      "description": "Zamaknjeno križišče: zamik stranskih cest vzdolž glavne osi iz osi GJI (presečišča premic, občutljivost, koti, stacionaža); po želji slika z osmi, kotirno črto in km."
+    },
+    {
+      "name": "eprostor_road_profile",
+      "description": "Prečni profil državne ceste iz LiDAR GURS (CLSS: POFI, DMR, NDMP po vrsticah s HTTP Range): širina asfalta, ravnina, prečni nagib, meja cestnega zemljišča iz katastra; po želji tloris in graf prerezov z metapodatki v PNG."
+    },
+    {
+      "name": "eprostor_public_parcels",
+      "description": "Javni lastniki (le pravne osebe) in upravljavci v KO: razredi država/občina/javno dobro/družbena lastnina/druge pravne osebe, zbirniki po lastniku in upravljavcu (DRSI, SiDG, Sklad KZG …) s površino; po želji seznam parcel."
+    },
+    {
+      "name": "eprostor_public_map",
+      "description": "Karta javnih lastnikov in upravljavcev za KO ali obseg: parcele pobarvane po razredu lastnika, upravljavci kot črtkane obrobe, legenda s števili; metapodatki v PNG."
+    },
+    {
+      "name": "eprostor_arso_services",
+      "description": "Seznam vseh servisov ARSO (koren in mape; MapServer, FeatureServer, ImageServer, GPServer) z imenom, mapo, tipom in URL-jem."
+    },
+    {
+      "name": "eprostor_arso_describe",
+      "description": "Opis servisa ARSO ali DRSV GeoHub (sloji, podsloji, SR, obseg, zmožnosti, opozorila, legenda) ali polja enega sloja."
+    },
+    {
+      "name": "eprostor_arso_any_identify",
+      "description": "Identify na poljubnem servisu ARSO za parcelo (poligon) ali točko; koordinate EPSG:3794 tudi pri servisih v D48/GK."
+    },
+    {
+      "name": "eprostor_arso_any_query",
+      "description": "Poizvedba na poljubnem sloju poljubnega servisa ARSO (SQL where, točka + polmer, obseg, samo število)."
+    },
+    {
+      "name": "eprostor_vvo",
+      "description": "Vodovarstvena območja (državni in občinski nivo, varstveni režimi, ime, oznaka, presek) za parcelo, KO, točko ali obseg: DRSV GeoHub (Varstvo_voda), nato sloji ARSO, posreden pokazatelj, uradni viri; po želji slika z metapodatki."
+    }
+  ],
+  "keywords": [
+    "gurs",
+    "kataster",
+    "eprostor",
+    "parcela",
+    "slovenija",
+    "wfs",
+    "zemljiški kataster",
+    "nepremičnine",
+    "arso",
+    "atlas okolja",
+    "vode",
+    "drsv",
+    "ceste",
+    "stacionaža",
+    "drsi",
+    "pldp",
+    "gji",
+    "križišče",
+    "metapodatki",
+    "javni lastniki",
+    "upravljavci",
+    "javno dobro",
+    "vodovarstvena območja",
+    "vvo",
+    "arcgis"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}

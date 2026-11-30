@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import type { WebPage, WithContext } from "schema-dts";
+
+const schema: WithContext<WebPage> = {
+	"@context": "https://schema.org",
+	"@type": "WebPage",
+	name: "Stran ne obstaja",
+	description: "Iskana stran ne obstaja.",
+};
+
+// Recovery list: only real routes and anchors on the home page.
+const recovery = [
+	{ href: "/", label: "Domov", note: "prenos in predstavitev" },
+	{ href: "/#primeri", label: "Primeri", note: "vprašanja, orodja in dejanski izpisi" },
+	{ href: "/#namestitev", label: "Namestitev", note: "Claude Desktop, Claude Code, CLI" },
+	{ href: "/eprostor.mcpb", label: "eprostor.mcpb", note: "paket MCP" },
+	{ href: "/llms.txt", label: "llms.txt", note: "opis strani za jezikovne modele" },
+	{ href: "/sitemap-index.xml", label: "Kazalo strani", note: "sitemap" },
+];
+---
+
+<Layout title="Stran ne obstaja" description="Iskana stran ne obstaja." noindex={true} schema={schema}>
+  <section class="bg-cadastre-grid">
+    <div class="container flex min-h-[60vh] items-center py-20">
+      <div class="max-w-lg">
+        <p class="font-mono text-sm text-vermilion">404 · parcela ne obstaja</p>
+        <h1 class="mt-4 font-display text-5xl font-extrabold tracking-tight text-ink">Te strani ni v katastru.</h1>
+        <h2 class="mt-10 label-mono uppercase">Kam naprej</h2>
+        <ul class="mt-3 space-y-2">
+          {recovery.map(({ href, label, note }) => (
+            <li>
+              <a href={href} class="text-ink underline underline-offset-4 hover:text-vermilion">{label}</a>
+              <span class="text-ink-muted"> — {note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

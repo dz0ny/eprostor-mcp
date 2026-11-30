@@ -1,0 +1,45 @@
+---
+// Dejanski izpis orodja (markdown) upodobljen kot HTML ob gradnji.
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+
+interface Props {
+	label: string;
+	text: string;
+	prompt?: string;
+	class?: string;
+	maxH?: string;
+}
+const { label, text, prompt = "$ eprostor", class: className = "", maxH = "max-h-[30rem]" } = Astro.props;
+
+const processor = await createMarkdownProcessor({ gfm: true, smartypants: false, syntaxHighlight: false });
+const { code: html } = await processor.render(text.replace(/\s+$/, ""));
+---
+
+<div class:list={["flex min-w-0 flex-col border border-hairline bg-paper-2", className]}>
+  <div class="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5">
+    <p class="truncate font-mono text-xs text-ink"><span class="text-vermilion">{prompt}</span> {label}</p>
+    <span class="shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-faint">izpis</span>
+  </div>
+  <div class:list={["izpis overflow-auto p-4 text-[0.8rem] leading-relaxed", maxH]} tabindex="0" set:html={html} />
+</div>
+
+<style is:global>
+  .izpis { color: var(--color-ink-muted); }
+  .izpis > :first-child { margin-top: 0; }
+  .izpis > :last-child { margin-bottom: 0; }
+  .izpis h1, .izpis h2 { margin: 1rem 0 0.4rem; font-size: 0.95rem; font-weight: 600; color: var(--color-ink); }
+  .izpis h3, .izpis h4 { margin: 0.9rem 0 0.3rem; font-size: 0.82rem; font-weight: 600; color: var(--color-vermilion); }
+  .izpis p { margin: 0.35rem 0; }
+  .izpis ul, .izpis ol { margin: 0.35rem 0 0.35rem 1.1rem; padding: 0; }
+  .izpis ul { list-style: disc; }
+  .izpis li { margin: 0.15rem 0; }
+  .izpis strong { color: var(--color-ink); font-weight: 600; }
+  .izpis em { color: var(--color-ink-faint); }
+  .izpis code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92em; color: var(--color-cadastre); }
+  .izpis a { color: var(--color-cadastre); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .izpis table { display: block; max-width: 100%; overflow-x: auto; margin: 0.5rem 0; border-collapse: collapse; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.72rem; white-space: nowrap; }
+  .izpis thead th { text-align: left; font-weight: 600; color: var(--color-cadastre); border-bottom: 1px solid var(--color-hairline, currentColor); padding: 0.25rem 0.6rem 0.25rem 0; }
+  .izpis td { padding: 0.2rem 0.6rem 0.2rem 0; border-bottom: 1px solid color-mix(in oklch, var(--color-hairline, currentColor) 50%, transparent); vertical-align: top; }
+  .izpis tr:last-child td { border-bottom: 0; }
+  .izpis hr { border: 0; border-top: 1px solid var(--color-hairline, currentColor); margin: 0.6rem 0; }
+</style>

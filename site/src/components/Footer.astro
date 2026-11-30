@@ -1,0 +1,35 @@
+---
+import Logo from "@/components/Logo.astro";
+import { BUNDLE_PATH, BUNDLE_VERSION } from "@/lib/site";
+---
+
+<footer class="border-t border-hairline bg-paper-2">
+  <div class="container grid gap-8 py-12 md:grid-cols-12">
+    <div class="md:col-span-6">
+      <div class="flex items-center gap-2.5 font-mono text-sm text-ink">
+        <Logo class="size-6" />
+        eprostor-mcp <span class="text-ink-faint">v{BUNDLE_VERSION}</span>
+      </div>
+      <p class="mt-3 max-w-md text-sm text-ink-muted">
+        Nastal pri delu Vaškega odbora Babno Polje (Občina Loška dolina). Samo za branje, brez prijave,
+        nad javnimi podatki GURS, DRSI, ARSO in DRSV.
+      </p>
+    </div>
+    <div class="md:col-span-3">
+      <p class="label-mono">Prenos</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="text-ink-muted underline-offset-4 hover:text-vermilion hover:underline" href={BUNDLE_PATH} download="eprostor.mcpb">eprostor.mcpb · v{BUNDLE_VERSION}</a></li>
+        <li><a class="text-ink-muted underline-offset-4 hover:text-vermilion hover:underline" href="#namestitev">Navodila za namestitev</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <p class="label-mono">Licenca</p>
+      <p class="mt-3 text-sm text-ink-muted">Orodje: MIT. Podatki: GURS CC BY 4.0, DRSI, ARSO, DRSV.</p>
+    </div>
+  </div>
+  <div class="border-t border-hairline">
+    <p class="container py-4 font-mono text-xs text-ink-faint">
+      Podatki so informativni. Uradni izpisi so iz e-Prostor (GURS) oz. zemljiške knjige.
+    </p>
+  </div>
+</footer>

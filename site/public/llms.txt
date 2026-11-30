@@ -1,0 +1,40 @@
+# eprostor MCP
+
+> MCP strežnik (stdio) in ukazna vrstica za Claude nad javnimi prostorskimi podatki Slovenije: kataster nepremičnin GURS, državne ceste DRSI s stacionažo in štetjem prometa PLDP, ARSO Atlas okolja in vsi servisi ARSO, vodovarstvena območja (DRSV GeoHub) in slike karte z vgrajenimi viri. 28 orodij, samo za branje, brez prijave. Stran je v slovenščini.
+
+## Overview
+
+Stran ponuja prenos paketa `eprostor.mcpb` (različica 0.1.0, MCPB, podpisan s samopodpisanim certifikatom) za Claude Desktop in navodila za Claude Code ter CLI. Prikazuje primere iz vse Slovenije z dejanskimi izpisi orodij in slikami karte: lastnik parcele na Blejskem otoku, promet na Ruski cesti čez Vršič, vodovarstveno območje Ljubljansko polje, varstvena območja Cerkniškega jezera, javni lastniki v Piranu in ortofoto Stožic 1997–2000 proti 2022–2024. Orodje je pod licenco MIT; izvorna koda ni javna.
+
+Področja orodij:
+- Kataster GURS (9): katastrske občine, parcele, raba, lastniki (fizične osebe maskira GURS), upravljavci, naslovi, parcela na točki, WFS.
+- Slika karte (1): ortofoto DOF5/DTK50, kataster, raba, sloji ARSO, anotacije; metapodatki v PNG (viri, klic, izračuni).
+- Ceste (5): javne ceste GJI v polmeru, stacionaža (km) državne ceste, točka pri km, odseki, PLDP 2008–2023.
+- Zamaknjeno križišče (1): zamik stranskih cest vzdolž glavne osi iz osi GJI.
+- Javni lastniki in upravljavci (2): razredi država/občina/javno dobro/družbena lastnina/druge pravne osebe po k. o., karta.
+- ARSO Atlas okolja in vode (4): sloji, identify, query, preverjanje vodnega statusa parcele.
+- Vsi servisi ARSO in DRSV GeoHub (4): katalog, opis, identify in query na poljubnem servisu (ortofoti po letih, lidar, DMR).
+- Vodovarstvena območja (1): VVO z režimom, oznako in presekom za parcelo, k. o., točko ali obseg.
+
+## When to use this
+
+- Use this when: uporabnik želi v Claude Desktop ali Claude Code poizvedovati po slovenskem katastru (parcela, površina, raba, upravljavec, lastnik pravna oseba) in potrebuje paket MCP ali navodila za namestitev.
+- Use this when: za dopis Direkciji RS za infrastrukturo potrebuješ cesto, odsek in km (stacionažo) ali promet PLDP za državno cesto.
+- Use this when: preverjaš, ali je parcela na vodovarstvenem območju, ob vodotoku, v Naturi 2000 ali na nevarnem območju (ARSO, DRSV).
+- Use this when: potrebuješ sliko karte (ortofoto + kataster + opombe) z zapisanimi viri za priložitev k pobudi ali dopisu.
+- Not a fit for: uradne izpise iz zemljiške knjige ali katastra (to sta eZK in e-Prostor), lastnike fizične osebe, status vodnega zemljišča po ZV-1 (vodi ga DRSV) ali množični prenos podatkov.
+
+How to get an answer: prenos je na /eprostor.mcpb; namestitev na /#namestitev; primeri vprašanj in dejanskih izpisov na /#primeri; omejitve na /#viri. Celoten opis orodij je v README.md v repozitoriju.
+
+## Key Pages
+
+- [Domov](/) — predstavitev, prenos, primeri, namestitev, viri (ena stran)
+- [Kaj zna](/#kaj-zna) — 28 orodij v osmih področjih
+- [Primeri](/#primeri) — 6 vprašanj z dejanskimi izpisi in slikami karte
+- [Namestitev](/#namestitev) — Claude Desktop, Claude Code, CLI
+- [Viri in omejitve](/#viri) — GURS, DRSI, ARSO, DRSV
+- [eprostor.mcpb](/eprostor.mcpb) — paket MCPB za prenos
+
+## Contact
+
+- Prenos: https://eprostor-mcp.dz0ny.dev/eprostor.mcpb (izvorna koda: https://github.com/dz0ny/eprostor-mcp)
